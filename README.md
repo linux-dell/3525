@@ -42,7 +42,7 @@ that standard Ubuntu images may not work well, or at all.
 | Battery | 3-cell, 41 Wh, 84% of design capacity. ATL (factory: BYD) |
 | Charger | 65 W, 4.5 mm barrel plug |
 | BIOS | 1.25.0 (2025-02-11), Secure Boot enabled |
-| OS | Fedora Workstation 45: the Live image (kernel 7.2.11), GNOME 51 on Wayland |
+| OS | Fedora Workstation 45, kernel 7.2.11, GNOME 51 on Wayland |
 
 Last checked: 2026-12-24. Other configurations and versions may behave differently.
 
@@ -52,11 +52,9 @@ Last checked: 2026-12-24. Other configurations and versions may behave different
 
 ## OS installation
 
-The Fedora 45 Workstation Live image boots normally. Installing has not been tested yet.
+Fedora 45 Workstation installs normally, with Secure Boot on.
 
-The BIOS setup on this laptop is the older blue-screen style and looks different from the
-one in [firmware-setup](https://github.com/linux-dell/firmware-setup). Its storage mode
-offers only AHCI, with no RAID On, so no change is needed there.
+The test machine does not have the RAID On storage mode. The default, AHCI, works.
 
 ## Hardware status
 
@@ -77,9 +75,9 @@ As of Fedora 45.
 | Hardware | ID | Status | Notes |
 |---|---|---|---|
 | AMD graphics | `1002:164c` | ✅ | `amdgpu`, hardware acceleration with `radeonsi` |
-| CPU frequency scaling | | ✳️ | `acpi-cpufreq`. The BIOS leaves CPPC off and has no setting for it, so `amd_pstate` cannot load |
-| Power modes | | ✅ | Power Saver, Balanced and Performance set the firmware profile to quiet, balanced and performance |
-| Internal display, 120 Hz | | ✳️ | The panel supports PSR, but `amdgpu` does not turn it on |
+| CPU frequency scaling | | ✅ | `acpi-cpufreq`. `amd_pstate` cannot load, because the BIOS leaves CPPC off |
+| Power modes | | ✅ | |
+| Internal display, 120 Hz | | ✳️ | [No PSR](#no-panel-self-refresh-psr) |
 | Automatic screen brightness | | ➖ | No ambient light sensor |
 | Wi-Fi (Intel Wireless-AC 9260) | `8086:2526` | ✅ | `iwlwifi`. The factory RTL8821CE was very slow |
 | Bluetooth | `8087:0025` | ✅ | `btusb` |
@@ -87,21 +85,35 @@ As of Fedora 45.
 | Webcam | `0c45:6d1a` | ✅ | 1280x720. Privacy light works |
 | Speakers, microphone | | ✅ | Realtek ALC3254; digital microphone |
 | 3.5 mm jack | | ✅ | GNOME asks which kind of device was plugged in. Tested with headphones, not with a headset microphone |
-| Keyboard | | ✳️ | Volume, brightness and calculator keys work. GNOME Calculator ignores CE (sends Delete) and ± (sends F9). No backlight, no mic mute light |
+| Keyboard | | ✳️ | [GNOME Calculator ignores the CE and ± keys](docs/keyboard.md#calculator-keys). Not backlit |
 | Touchpad (ELAN) | `04f3:3259` | ✅ | |
-| Power LED | | ✅ | White while charging, otherwise off. Amber when the battery is low, according to Dell; not tested. Fn + H switches it to show drive activity only, no longer charging status; the key has no marking |
-| Battery status and charging | | ✅ | Plugged in at 90%, it charges. Plugged in at 97% with the BIOS charge mode on Adaptive, it does not charge and shows 100% straight away. Idle on battery: about 4.1 W at 60% brightness |
-| Charging limits | | ➖ | GNOME cannot set a limit. With a limit set in the BIOS setup (Battery Charge Configuration, Custom), charging stops there and GNOME shows "fully charged" with the correct percentage |
-| USB-A | | ❓ | |
+| Power LED | | ✅ | [Shows charging, or drive activity after Fn + H](docs/power.md#power-led) |
+| Battery status and charging | | ✅ | [Idle on battery: about 4.1 W](docs/power.md#battery-and-charging) |
+| Charging limits | | ➖ | GNOME cannot set them. [Only in the BIOS setup](docs/power.md#charging-limits) |
+| USB-A | | ✅ | One USB 3.2 Gen 1 port (5 Gbit/s with a USB drive) and one USB 2.0 port |
 | USB-C | | ✅ | USB 3.2 Gen 1: 5 Gbit/s with a USB drive. Does not charge. Dell lists no display output |
 | HDMI | | ❓ | |
 | SD card reader (Realtek) | `0bda:0177` | ✅ | USB 2.0 reader: about 34 MB/s read with a fast card. Only appears while a card is in. Ejecting works. The card sticks out about 15 mm |
 | M.2 SSD | `1344:5413` | ✅ | `nvme`, 2.4 GB/s sequential read, power saving states (APST) on |
 | 2.5-inch drive bay | | ❓ | |
-| Ethernet | | ➖ | No Ethernet port |
+| Ethernet | | ➖ | Not fitted on the test machine |
 | Fingerprint reader | | ➖ | Not fitted on the test machine |
 
 ## Known issues
+
+### No panel self refresh (PSR)
+
+**Problem:** the panel supports PSR1, which lets it keep showing a still image on its own
+so the GPU can idle, but `amdgpu` does not use it on this GPU. The kernel log shows:
+
+```
+eDP-1: PSR support 0, DC PSR ver -1, sink PSR ver 1 DPCD caps 0x4a su_y_granularity 0
+```
+
+Adding `amdgpu.dcfeaturemask=0xa` to the kernel command line, which turns on the PSR bit,
+makes no difference: the driver still reports no PSR support.
+
+**Solution:** none yet.
 
 ### Shortcuts in Dell's manual
 
@@ -114,7 +126,8 @@ be wrong here; this is not a problem with Linux or the laptop.
 
 ## Guides
 
-- [Power use](docs/power.md): suspend
+- [Power use](docs/power.md): battery and charging, charging limits, power LED, suspend
+- [Keyboard](docs/keyboard.md): special keys, calculator keys
 
 ## Licence
 
