@@ -41,7 +41,7 @@ that standard Ubuntu images may not work well, or at all.
 | Input | Keyboard (US International) with calculator keys, not backlit; touchpad; no fingerprint reader |
 | Battery | 3-cell, 41 Wh, 84% of design capacity. ATL (factory: BYD) |
 | Charger | 65 W, 4.5 mm barrel plug |
-| BIOS | 1.25.0 (2025-02-11), Secure Boot disabled |
+| BIOS | 1.25.0 (2025-02-11), Secure Boot enabled |
 | OS | Fedora Workstation 45: the Live image (kernel 7.2.11), GNOME 51 on Wayland |
 
 Last checked: 2026-12-24. Other configurations and versions may behave differently.
@@ -77,7 +77,7 @@ As of Fedora 45.
 | Hardware | ID | Status | Notes |
 |---|---|---|---|
 | AMD graphics | `1002:164c` | ✅ | `amdgpu`, hardware acceleration with `radeonsi` |
-| CPU frequency scaling | | ✳️ | `acpi-cpufreq`, because the BIOS leaves CPPC off and `amd_pstate` cannot load |
+| CPU frequency scaling | | ✳️ | `acpi-cpufreq`. The BIOS leaves CPPC off and has no setting for it, so `amd_pstate` cannot load |
 | Power modes | | ✅ | Power Saver, Balanced and Performance set the firmware profile to quiet, balanced and performance |
 | Internal display, 120 Hz | | ✳️ | The panel supports PSR, but `amdgpu` does not turn it on |
 | Automatic screen brightness | | ➖ | No ambient light sensor |
@@ -90,8 +90,8 @@ As of Fedora 45.
 | Keyboard | | ✳️ | Volume, brightness and calculator keys work. GNOME Calculator ignores CE (sends Delete) and ± (sends F9). No backlight, no mic mute light |
 | Touchpad (ELAN) | `04f3:3259` | ✅ | |
 | Power LED | | ✅ | White while charging, otherwise off. Amber when the battery is low, according to Dell; not tested. Fn + H switches it to show drive activity only, no longer charging status; the key has no marking |
-| Battery status and charging | | ✅ | Plugged in at 90%, it charges. Plugged in at 97%, it does not charge and shows 100% straight away. Idle on battery: about 4.1 W at 60% brightness |
-| Charging limits | | ❓ | Not offered by the kernel or UPower, so GNOME has no Battery Charging setting. The BIOS setup not checked yet |
+| Battery status and charging | | ✅ | Plugged in at 90%, it charges. Plugged in at 97% with the BIOS charge mode on Adaptive, it does not charge and shows 100% straight away. Idle on battery: about 4.1 W at 60% brightness |
+| Charging limits | | ➖ | GNOME cannot set a limit. With a limit set in the BIOS setup (Battery Charge Configuration, Custom), charging stops there and GNOME shows "fully charged" with the correct percentage |
 | USB-A | | ❓ | |
 | USB-C | | ✅ | USB 3.2 Gen 1: 5 Gbit/s with a USB drive. Does not charge. Dell lists no display output |
 | HDMI | | ❓ | |
