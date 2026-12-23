@@ -9,7 +9,7 @@
 
 | | | | |
 |---|---|---|---|
-| Dell | OEM Ubuntu 20.04 image | | [Drivers & Downloads](https://www.dell.com/support/product-details/en-us/product/inspiron-15-3525-laptop/drivers) |
+| Dell | OEM Ubuntu 20.04 image | | [Drivers & Downloads](https://www.dell.com/support/product-details/en-au/product/inspiron-15-3525-laptop/drivers) |
 | Ubuntu | Certified | Inspiron 15 3525, Athlon Silver 3050U | [202111-29710](https://ubuntu.com/certified/202111-29710) |
 | | | Inspiron 15 3525, Ryzen 7 5825U | [202111-29711](https://ubuntu.com/certified/202111-29711) |
 | | | Vostro 3525, Ryzen 3 3250U | [202111-29707](https://ubuntu.com/certified/202111-29707) |
