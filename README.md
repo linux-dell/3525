@@ -104,16 +104,12 @@ As of Fedora 45.
 ### No panel self refresh (PSR)
 
 **Problem:** the panel supports PSR1, which lets it keep showing a still image on its own
-so the GPU can idle, but `amdgpu` does not use it on this GPU. The kernel log shows:
+so the GPU can idle, but `amdgpu` leaves PSR off on this GPU. From kernel 7.2 on, it
+cannot be turned on at all. Up to kernel 7.1, `amdgpu.dcfeaturemask=0xa` turns it on, but
+on the test machine this saved no measurable power (3.25 W against 3.26 W idle), and the
+display hung with errors when shutting down.
 
-```
-eDP-1: PSR support 0, DC PSR ver -1, sink PSR ver 1 DPCD caps 0x4a su_y_granularity 0
-```
-
-Adding `amdgpu.dcfeaturemask=0xa` to the kernel command line, which turns on the PSR bit,
-makes no difference: the driver still reports no PSR support.
-
-**Solution:** none yet.
+**Solution:** none needed. Leave PSR off.
 
 ### Shortcuts in Dell's manual
 
