@@ -83,7 +83,7 @@ As of Fedora 45.
 | Automatic screen brightness | | ➖ | No ambient light sensor |
 | Wi-Fi (Intel Wireless-AC 9260) | `8086:2526` | ✅ | `iwlwifi`. The factory RTL8821CE was very slow |
 | Bluetooth | `8087:0025` | ✅ | `btusb` |
-| Suspend | | ❓ | |
+| Suspend (s2idle) | | ✅ | Reaches S0i3. [About 20% of the battery per day](docs/power.md#suspend) (about 0.3 W) |
 | Webcam | `0c45:6d1a` | ✅ | 1280x720. Privacy light works |
 | Speakers, microphone | | ✅ | Realtek ALC3254; digital microphone |
 | 3.5 mm jack | | ✅ | GNOME asks which kind of device was plugged in. Tested with headphones, not with a headset microphone |
@@ -111,6 +111,10 @@ sends Insert, and PrtScr is on the F10 key, so Fn + PrtScr sends F10. The manual
 be wrong here; this is not a problem with Linux or the laptop.
 
 **Solution:** none needed. Turn wireless off and suspend from the system menu instead.
+
+## Guides
+
+- [Power use](docs/power.md): suspend
 
 ## Licence
 
